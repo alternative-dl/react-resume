@@ -52,5 +52,14 @@
     "sourceUrl": "https://github.com/alternative-dl/react-resume/tree/main/generated-projects/genetic-algorithm-visualizer",
     "image": "generated-genetic-algorithm-visualizer.png",
     "createdAt": "2026-11-01"
+  },
+  {
+    "slug": "roc-curve-playground",
+    "title": "ROC Curve Playground",
+    "description": "Tune classification thresholds and explore the ROC curve with live AUC metrics.",
+    "url": "https://demo-roc-curve-playground-gsjoa373ca-nw.a.run.app",
+    "sourceUrl": "https://github.com/alternative-dl/react-resume/tree/main/generated-projects/roc-curve-playground",
+    "image": "generated-roc-curve-playground.png",
+    "createdAt": "2026-12-02"
   }
 ]
