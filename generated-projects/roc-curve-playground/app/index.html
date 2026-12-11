@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>ROC Curve Playground</title>
+<link rel='stylesheet' href='styles.css'>
+</head>
+<body>
+<div class='wrap'>
+  <header class='masthead' style='--i:0'>
+    <div class='title-block'>
+      <h1>ROC CURVE<br><span class='sig'>PLAYGROUND</span></h1>
+      <p class='badge'>TUNE THE THRESHOLD · WATCH THE AUC · READ THE TRADE-OFF</p>
+    </div>
+    <div class='masthead-meta'>
+      <span class='meta-chip' id='datasetChip'>600 SAMPLES</span>
+      <span class='meta-sub'>BINARY CLASSIFIER · SYNTHETIC SCORES</span>
+    </div>
+  </header>
+
+  <main class='grid'>
+    <section class='card card--roc' style='--i:1'>
+      <div class='card-head'>
+        <h2>ROC Curve</h2>
+        <div class='auc-box'><span class='auc-label'>AUC</span><span class='auc-value' id='aucValue'>0.000</span></div>
+      </div>
+      <div class='plot-holder'><svg id='rocSvg' viewBox='0 0 460 460' role='img' aria-label='ROC curve plot'></svg></div>
+      <p class='hint'>▸ CLICK THE CURVE TO SNAP THE THRESHOLD TO A POINT</p>
+    </section>
+
+    <section class='card card--controls' style='--i:2'>
+      <div class='card-head'><h2>Controls</h2></div>
+      <div class='control'>
+        <div class='control-top'><label for='thr'>Threshold</label><output id='thrVal'>0.500</output></div>
+        <input type='range' id='thr' min='0' max='1' step='0.001' value='0.5' aria-label='Classification threshold'>
+      </div>
+      <div class='control'>
+        <div class='control-top'><label for='sep'>Class Separation</label><output id='sepVal'>0.50</output></div>
+        <input type='range' id='sep' min='0' max='1' step='0.01' value='0.5' aria-label='Class separation'>
+      </div>
+      <div class='control'>
+        <div class='control-top'><label for='n'>Samples / Class</label><output id='nVal'>300</output></div>
+        <input type='range' id='n' min='25' max='400' step='5' value='300' aria-label='Samples per class'>
+      </div>
+      <div class='btn-row'>
+        <button class='btn btn--signal' id='optBtn' type='button'>◎ Optimal</button>
+        <button class='btn' id='regenBtn' type='button'>⟳ Regenerate</button>
+        <button class='btn' id='resetBtn' type='button'>⎺ Reset</button>
+      </div>
+    </section>
+
+    <section class='card card--metrics' style='--i:3'>
+      <div class='card-head'><h2>Metrics @ Threshold</h2></div>
+      <div class='metric-grid'>
+        <div class='tile tile--accent'><span class='tile-label'>RECALL / TPR</span><span class='tile-val' id='mRecall'>0.000</span></div>
+        <div class='tile'><span class='tile-label'>FALL-OUT / FPR</span><span class='tile-val' id='mFpr'>0.000</span></div>
+        <div class='tile'><span class='tile-label'>PRECISION</span><span class='tile-val' id='mPrec'>0.000</span></div>
+        <div class='tile'><span class='tile-label'>SPECIFICITY</span><span class='tile-val' id='mSpec'>0.000</span></div>
+        <div class='tile'><span class='tile-label'>ACCURACY</span><span class='tile-val' id='mAcc'>0.000</span></div>
+        <div class='tile'><span class='tile-label'>F1 SCORE</span><span class='tile-val' id='mF1'>0.000</span></div>
+      </div>
+    </section>
+
+    <section class='card card--dist' style='--i:4'>
+      <div class='card-head'>
+        <h2>Score Distribution</h2>
+        <div class='legend'>
+          <span><i class='swatch swatch--neg'></i>NEGATIVE</span>
+          <span><i class='swatch swatch--pos'></i>POSITIVE</span>
+        </div>
+      </div>
+      <div class='plot-holder'><svg id='distSvg' viewBox='0 0 460 220' role='img' aria-label='Score distribution histogram'></svg></div>
+    </section>
+
+    <section class='card card--confusion' style='--i:5'>
+      <div class='card-head'><h2>Confusion Matrix</h2></div>
+      <div class='cm'>
+        <div class='cm-corner'></div>
+        <div class='cm-chead'>PRED +</div>
+        <div class='cm-chead'>PRED −</div>
+        <div class='cm-rhead'>ACT +</div>
+        <div class='cm-cell cm-cell--good'><span class='n' id='cmTP'>0</span><span class='k'>TRUE POS</span></div>
+        <div class='cm-cell'><span class='n' id='cmFN'>0</span><span class='k'>FALSE NEG</span></div>
+        <div class='cm-rhead'>ACT −</div>
+        <div class='cm-cell'><span class='n' id='cmFP'>0</span><span class='k'>FALSE POS</span></div>
+        <div class='cm-cell cm-cell--good'><span class='n' id='cmTN'>0</span><span class='k'>TRUE NEG</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class='foot'>
+    <span>ROC CURVE PLAYGROUND</span>
+    <span>VANILLA HTML · CSS · JS — FULLY OFFLINE</span>
+  </footer>
+</div>
+<script src='app.js'></script>
+</body>
+</html>
