@@ -8,9 +8,17 @@ import gen_genetic_algorithm_visualizer from '../images/portfolio/generated-gene
 import gen_kmeans_playground from '../images/portfolio/generated-kmeans-playground.png';
 import gen_latent_explorer from '../images/portfolio/generated-latent-explorer.png';
 import gen_price_paths from '../images/portfolio/generated-price-paths.png';
+import gen_roc_curve_playground from '../images/portfolio/generated-roc-curve-playground.png';
 import type {PortfolioItem} from './dataDef';
 
 export const generatedProjects: PortfolioItem[] = [
+  {
+    title: "ROC Curve Playground",
+    description: "Tune classification thresholds and explore the ROC curve with live AUC metrics.",
+    url: "https://demo-roc-curve-playground-gsjoa373ca-nw.a.run.app",
+    sourceUrl: "https://github.com/alternative-dl/react-resume/tree/main/generated-projects/roc-curve-playground",
+    image: gen_roc_curve_playground,
+  },
   {
     title: "Genetic Algorithm Visualizer",
     description: "Watch creatures evolve neural networks to navigate challenges through natural selection.",
