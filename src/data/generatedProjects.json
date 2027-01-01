@@ -61,5 +61,14 @@
     "sourceUrl": "https://github.com/alternative-dl/react-resume/tree/main/generated-projects/roc-curve-playground",
     "image": "generated-roc-curve-playground.png",
     "createdAt": "2026-12-02"
+  },
+  {
+    "slug": "gradient-descent-explorer",
+    "title": "Gradient Descent Explorer",
+    "description": "Navigate loss landscapes with different optimizers—watch SGD, Momentum, and Adam converge at different speeds.",
+    "url": "https://demo-gradient-descent-explorer-gsjoa373ca-nw.a.run.app",
+    "sourceUrl": "https://github.com/alternative-dl/react-resume/tree/main/generated-projects/gradient-descent-explorer",
+    "image": "generated-gradient-descent-explorer.png",
+    "createdAt": "2027-01-01"
   }
 ]

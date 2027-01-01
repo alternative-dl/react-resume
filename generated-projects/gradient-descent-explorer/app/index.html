@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Gradient Descent Explorer</title>
+<link rel='stylesheet' href='styles.css'>
+</head>
+<body>
+<div class='wrap'>
+  <header class='masthead'>
+    <h1 class='title'>GRADIENT<br>DESCENT<br>EXPLORER</h1>
+    <div class='mast-right'>
+      <span class='badge'>SGD &middot; MOMENTUM &middot; ADAM &mdash; RACE DOWN A LOSS LANDSCAPE</span>
+      <p class='kicker'>Pick a surface. Press play. Watch which optimizer finds the valley first &mdash; and which one gets stuck.</p>
+    </div>
+  </header>
+
+  <main class='layout'>
+    <section class='panel stage' style='--d:1'>
+      <div class='panel-head'>
+        <span class='panel-tag'>LOSS LANDSCAPE</span>
+        <span class='panel-meta' id='landName'>VALLEY</span>
+      </div>
+      <div class='canvas-box'>
+        <canvas id='field'></canvas>
+        <div class='hint' id='hint'>CLICK THE SURFACE TO DROP A NEW START POINT</div>
+      </div>
+      <ul class='legend'>
+        <li><span class='swatch sgd'></span>SGD</li>
+        <li><span class='swatch mom'></span>MOMENTUM</li>
+        <li><span class='swatch adam'></span>ADAM</li>
+        <li><span class='swatch goal'></span>MINIMUM</li>
+      </ul>
+    </section>
+
+    <aside class='controls' style='--d:2'>
+      <div class='ctl-group'>
+        <span class='ctl-label'>SURFACE</span>
+        <div class='seg' id='landPicker'>
+          <button class='seg-btn is-active' data-land='valley'>VALLEY</button>
+          <button class='seg-btn' data-land='basin'>BASIN</button>
+          <button class='seg-btn' data-land='twin'>TWIN WELL</button>
+          <button class='seg-btn' data-land='ripples'>RIPPLES</button>
+        </div>
+      </div>
+
+      <div class='ctl-group'>
+        <span class='ctl-label'>TRANSPORT</span>
+        <div class='transport'>
+          <button class='btn btn-primary' id='playBtn'>PAUSE</button>
+          <button class='btn' id='stepBtn'>STEP</button>
+          <button class='btn' id='resetBtn'>RESET</button>
+        </div>
+      </div>
+
+      <div class='ctl-group'>
+        <label class='ctl-label' for='lr'>LEARNING RATE <b id='lrVal'>1.00&times;</b></label>
+        <input type='range' id='lr' min='-2' max='2' step='0.01' value='0'>
+        <label class='ctl-label' for='speed'>SPEED <b id='speedVal'>5 / FRAME</b></label>
+        <input type='range' id='speed' min='1' max='30' step='1' value='5'>
+      </div>
+
+      <div class='ctl-group'>
+        <span class='ctl-label'>OPTIMIZERS</span>
+        <div class='toggles' id='toggles'>
+          <button class='tog is-on' data-opt='sgd'><span class='dot sgd'></span>SGD</button>
+          <button class='tog is-on' data-opt='mom'><span class='dot mom'></span>MOMENTUM</button>
+          <button class='tog is-on' data-opt='adam'><span class='dot adam'></span>ADAM</button>
+        </div>
+      </div>
+
+      <div class='ctl-group readout'>
+        <span class='ctl-label'>TELEMETRY</span>
+        <table class='tele'>
+          <thead><tr><th>OPT</th><th>ITER</th><th>LOSS</th><th>STATE</th></tr></thead>
+          <tbody id='teleBody'></tbody>
+        </table>
+      </div>
+    </aside>
+
+    <section class='panel conv' style='--d:3'>
+      <div class='panel-head'>
+        <span class='panel-tag'>CONVERGENCE</span>
+        <span class='panel-meta'>LOSS &middot; LOG SCALE</span>
+      </div>
+      <div class='canvas-box conv-box'>
+        <canvas id='chart'></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class='foot'>
+    <span>GRADIENT DESCENT EXPLORER</span>
+    <span>VANILLA JS &middot; NO DEPENDENCIES &middot; RUNS OFFLINE</span>
+  </footer>
+</div>
+<script src='app.js'></script>
+</body>
+</html>
