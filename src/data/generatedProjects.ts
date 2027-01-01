@@ -5,6 +5,7 @@
 import gen_decision_boundary_explorer from '../images/portfolio/generated-decision-boundary-explorer.png';
 import gen_decision_boundary_viz from '../images/portfolio/generated-decision-boundary-viz.png';
 import gen_genetic_algorithm_visualizer from '../images/portfolio/generated-genetic-algorithm-visualizer.png';
+import gen_gradient_descent_explorer from '../images/portfolio/generated-gradient-descent-explorer.png';
 import gen_kmeans_playground from '../images/portfolio/generated-kmeans-playground.png';
 import gen_latent_explorer from '../images/portfolio/generated-latent-explorer.png';
 import gen_price_paths from '../images/portfolio/generated-price-paths.png';
@@ -12,6 +13,13 @@ import gen_roc_curve_playground from '../images/portfolio/generated-roc-curve-pl
 import type {PortfolioItem} from './dataDef';
 
 export const generatedProjects: PortfolioItem[] = [
+  {
+    title: "Gradient Descent Explorer",
+    description: "Navigate loss landscapes with different optimizers—watch SGD, Momentum, and Adam converge at different speeds.",
+    url: "https://demo-gradient-descent-explorer-gsjoa373ca-nw.a.run.app",
+    sourceUrl: "https://github.com/alternative-dl/react-resume/tree/main/generated-projects/gradient-descent-explorer",
+    image: gen_gradient_descent_explorer,
+  },
   {
     title: "ROC Curve Playground",
     description: "Tune classification thresholds and explore the ROC curve with live AUC metrics.",
